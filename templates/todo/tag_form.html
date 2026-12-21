@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<h2 class="mb-4">{% if object %}Update{% else %}Create{% endif %} tag</h2>
+<form action="" method="post" novalidate>
+  {% csrf_token %}
+  {{ form|crispy }}
+  <div class="mt-4">
+    <button type="submit" class="btn btn-primary px-4">Save</button>
+    <a href="{% url 'todo:tag-list' %}" class="btn btn-secondary px-4 ml-2">Cancel</a>
+  </div>
+</form>
+{% endblock %}

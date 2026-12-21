@@ -8,7 +8,7 @@ from todo.models import Tag, Task
 class TaskListView(generic.ListView):
     model = Task
     template_name = "todo/task_list.html"
-    queryset = Task.objects.perfetch_related("tags")
+    queryset = Task.objects.prefetch_related("tags")
 
 
 def toggle_task_status(request, pk):
@@ -19,13 +19,13 @@ def toggle_task_status(request, pk):
 
 class TaskCreateView(generic.CreateView):
     model = Task
-    from_task = TaskForm
+    form_class = TaskForm
     success_url = reverse_lazy("todo:task-list")
 
 
 class TaskUpdateView(generic.UpdateView):
     model = Task
-    from_task = TaskForm
+    form_class = TaskForm
     success_url = reverse_lazy("todo:task-list")
 
 
