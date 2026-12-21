@@ -1,6 +1,6 @@
 from django.urls import reverse_lazy
 from django.views import generic
-
+from django.shortcuts import redirect
 from todo.forms import TaskForm
 from todo.models import Tag, Task
 
@@ -15,6 +15,7 @@ def toggle_task_status(request, pk):
     task = Task.objects.get(id=pk)
     task.is_done = not task.is_done
     task.save()
+    return redirect("todo:task-list")
 
 
 class TaskCreateView(generic.CreateView):
