@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 79
+
+exclude = [
+    "*/migrations/*",
+    "venv/",
+    ".venv/",
+    "todo_list_project/settings.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E203"]
+
+[tool.ruff.format]
+line-ending = "auto"

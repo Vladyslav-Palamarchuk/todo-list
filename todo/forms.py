@@ -1,4 +1,5 @@
 from django import forms
+
 from todo.models import Tag, Task
 
 
@@ -10,8 +11,10 @@ class TaskForm(forms.ModelForm):
     )
     deadline = forms.DateTimeField(
         widget=forms.DateTimeInput(
-            attrs={"type": "datetime-local"}
+            attrs={"type": "datetime-local"},
+            format="%Y-%m-%dT%H:%M",
         ),
+        input_formats=["%Y-%m-%dT%H:%M"],
         required=False,
     )
 
