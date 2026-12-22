@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-danger mb-4">Delete tag</h2>
+<p class="lead">Are you sure you want to delete tag: <strong>"{{ tag.name }}"</strong>?</p>
+<form action="" method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger px-4">Yes, delete</button>
+  <a href="{% url 'todo:tag-list' %}" class="btn btn-secondary px-4 ml-2">Cancel</a>
+</form>
+{% endblock %}
